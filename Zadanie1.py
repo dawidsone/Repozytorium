@@ -1,14 +1,8 @@
 import cv2
-#Zadanie 1
-# Wczytanie obrazu z pliku
-image = cv2.imread("kotek.jpg")
-
-# Sprawdzenie, czy obraz został poprawnie wczytany
+image = cv2.imread('kotek.jpg')
 if image is None:
-    print("Błąd: nie można wczytać obrazu!")
+    print("Nie można wczytać obrazu.")
 else:
-    print("Obraz wczytano poprawnie.")
-    cv2.imshow("Obraz", image)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
-#Zadanie 2
+    b,g,r = image[0,0]
+    print(f"Wartości kanałów BGR dla piksela (0,0): B = {b}, G = {g}, R = {r}")
+    

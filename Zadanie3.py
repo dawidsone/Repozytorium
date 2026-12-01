@@ -1,15 +1,10 @@
 import cv2
-
-# 1. Wczytanie obrazu w odcieniach szarości
-obraz = cv2.imread("kotek.jpg", cv2.IMREAD_GRAYSCALE)
-
+obraz = cv2.imread("kotek.jpg", cv2.IMREAD_COLOR)
 if obraz is None:
-    print("Błąd: Nie znaleziono pliku. Sprawdź nazwę lub ścieżkę.")
+    print("Błąd: Nie udało się wczytać obrazu.")
 else:
-    # 2. Obraz w skali szarości ma 2 wymiary (wysokość, szerokość), co oznacza 1 kanał
-    kanaly = 1 if obraz.ndim == 2 else obraz.shape[2]
-    print(f"Liczba kanałów: {kanaly}")
-
-    cv2.imshow("Obraz w odcieniach szarości", obraz)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    (h, w) = obraz.shape[:2]
+    (cX, cY) = (w // 2, h // 2)
+    print(f"Środek obrazu: ({cX}, {cY})")  
+    b, g, r = obraz[cY, cX]
+    print(f"Kolor piksela w środku -> R: {r}, G: {g}, B: {b} (BGR: [{b}, {g}, {r}])")
